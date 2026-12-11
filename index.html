@@ -79,8 +79,17 @@ nav a.on{background:var(--gold);color:var(--deep)}
 .quotes cite{display:block;margin-top:10px;font:700 16px 'Nunito Sans',sans-serif;font-style:normal;color:var(--soft)}
 @media(max-width:700px){.quotes{grid-template-columns:minmax(0,1fr)}}
 /* events */
-.events{background:linear-gradient(var(--bg),#f4ead9)}
-.ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin:0 auto 34px;max-width:1080px;box-shadow:0 10px 30px rgba(74,11,22,.08)}
+.events{padding:0}
+.evband{background:var(--tint);padding:clamp(40px,6vw,72px) max(4vw,16px);border-top:6px solid var(--c1);position:relative}
+.evband+.evband{border-top-width:6px}
+.evhead{text-align:center;margin:0 auto 26px;max-width:720px}
+.evhead .tag{display:inline-block;background:var(--c1);color:#fff;font-weight:800;font-size:15px;padding:6px 16px;border-radius:999px}
+.evhead .nm{display:flex;align-items:center;gap:14px;justify-content:center;font-size:clamp(46px,9vw,72px);line-height:1.1;color:var(--c1);margin:8px 0 0}
+.evhead .nm::before,.evhead .nm::after{content:"";flex:1;max-width:140px;height:2px;background:linear-gradient(90deg,transparent,var(--c2))}
+.evhead .nm::after{background:linear-gradient(90deg,var(--c2),transparent)}
+.evhead .dt{margin:2px 0 0;font-size:20px;font-weight:800;color:var(--ink)}
+.divider{display:block;height:34px;background:var(--bg)}
+.ev{position:relative;background:var(--card);border:3px solid var(--c1);outline:2px solid var(--c2);outline-offset:6px;border-radius:22px;overflow:hidden;margin:8px auto;max-width:1080px;box-shadow:0 14px 34px rgba(74,11,22,.14)}
 .ev .top{position:relative;background:var(--c1);color:#fff;padding:96px clamp(18px,4vw,40px) 22px;text-align:center}
 .ev .toran{position:absolute;left:0;top:0;width:100%;height:110px}
 .ev .kick{font-weight:700;font-size:16px;color:var(--c3);margin:0}
@@ -106,11 +115,11 @@ nav a.on{background:var(--gold);color:var(--deep)}
 .btn.alt{background:transparent;color:var(--c1)}
 .btn:hover{filter:brightness(1.1)}.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn svg{width:20px;height:20px;flex:none}
-.mehndi{--c1:#b5520f;--c2:#efb54a;--c3:#fff1cf}
+.mehndi{--c1:#b5520f;--c2:#efb54a;--c3:#fff1cf;--tint:#fcebc9}
 .mehndi .top{background:linear-gradient(160deg,#c7631a,#8f3d0b)}
-.baraat{--c1:#8e1428;--c2:#d9a441;--c3:#ffe3d2}
+.baraat{--c1:#8e1428;--c2:#d9a441;--c3:#ffe3d2;--tint:#f8dde1}
 .baraat .top{background:linear-gradient(160deg,#a51d33,#5d0a18)}
-.walima{--c1:#7b5a1d;--c2:#cdb27a;--c3:#5e4a26}
+.walima{--c1:#7b5a1d;--c2:#cdb27a;--c3:#5e4a26;--tint:#efe4c8}
 .walima .top{background:linear-gradient(160deg,#fbf3df,#ead7ad);color:#4a3712}
 /* contact */
 .contact{background:var(--deep);color:#f8ead0;text-align:center}
@@ -187,7 +196,7 @@ footer .script{display:block;font-size:40px;color:var(--goldl);line-height:1.2}
   </div>
 </section>
 
-<section class="band events" aria-label="Wedding functions">
+<section class="events" aria-label="Wedding functions">
   <div id="evs"></div>
 </section>
 
@@ -232,7 +241,7 @@ footer .script{display:block;font-size:40px;color:var(--goldl);line-height:1.2}
 <script>
 {
 const EVENTS=[
- {id:'mehndi',cls:'mehndi',kick:'We joyfully request your presence to celebrate the',title:'Mehndi & Nikkah Ceremony',sub:'of Hassan & Nimra',
+ {id:'mehndi',cls:'mehndi',tag:'Function one',nm:'Mehndi & Nikkah',kick:'We joyfully request your presence to celebrate the',title:'Mehndi & Nikkah Ceremony',sub:'of Hassan & Nimra',
   num:'24',day:'Thursday',my:'December 2026',
   timeline:[['6 pm','Mehndi & Nikkah Ceremony']],
   msg:null,
@@ -240,7 +249,7 @@ const EVENTS=[
   map:'Dustoor Banquet Hall Garrison Golf & Country Club Lahore',
   cal:['Mehndi & Nikkah Ceremony – Hassan & Nimra','20261224T130000Z/20261224T170000Z'],
   flower:['#f39c12','#ffcd3c','#2e7d32']},
- {id:'baraat',cls:'baraat',kick:'Save the date',title:'Baraat',sub:'Hassan & Nimra',
+ {id:'baraat',cls:'baraat',tag:'Function two',nm:'Baraat',kick:'Save the date',title:'Baraat',sub:'Hassan & Nimra',
   num:'25',day:'Friday',my:'December 2026',
   timeline:[['6 pm','Departure of Baraat'],['8 pm','Dinner'],['10 pm','Rukhsati']],
   msg:['We are honored to welcome you to the Baraat ceremony of Hassan & Nimra. As they begin their journey together in faith and love, we thank you for being part of this blessed occasion.','Mr & Mrs Rana Mujahid'],
@@ -248,7 +257,7 @@ const EVENTS=[
   map:'Anarkali Event Complex Defence Road Lahore',
   cal:['Baraat – Hassan & Nimra','20261225T130000Z/20261225T180000Z'],
   flower:['#c0182f','#ff6b81','#2e7d32']},
- {id:'walima',cls:'walima',kick:'Save the date · For the Walima of',title:'Nimra & Hassan',sub:'Sunday, December 27, 2026',
+ {id:'walima',cls:'walima',tag:'Function three',nm:'Walima',kick:'Save the date · For the Walima of',title:'Nimra & Hassan',sub:'Sunday, December 27, 2026',
   num:'27',day:'Sunday',my:'December 2026',
   timeline:[['7 pm','Welcome by us'],['8 pm','Dinner']],
   msg:['Two hearts, one beautiful beginning. Join us as we celebrate the Walima of Hassan & Nimra and rejoice in the love, happiness, and blessings that surround their new journey together.','Mr & Mrs Rana Mujahid'],
@@ -263,7 +272,7 @@ const calI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 document.getElementById('evs').innerHTML=EVENTS.map(e=>{
   const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.map);
   const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.cal[0])+'&dates='+e.cal[1]+'&ctz=Asia/Karachi&location='+encodeURIComponent(e.venue);
-  return `<article class="ev ${e.cls}" id="${e.id}">
+  return `<section class="evband ${e.cls}" id="${e.id}"><div class="evhead"><span class="tag">${e.tag}</span><p class="nm script">${esc(e.nm)}</p><p class="dt">${e.day}, ${e.num} ${e.my}</p></div><article class="ev">
   <div class="top"><svg class="toran" data-f="${e.flower.join(',')}" aria-hidden="true"></svg>
     <p class="kick">${esc(e.kick)}</p><h3>${esc(e.title)}</h3><p class="sub">${esc(e.sub)}</p></div>
   <div class="body">
@@ -279,7 +288,7 @@ document.getElementById('evs').innerHTML=EVENTS.map(e=>{
       <div class="btns"><a class="btn" href="${map}" target="_blank" rel="noopener">${pin}View on Google Maps</a>
       <a class="btn alt" href="${cal}" target="_blank" rel="noopener">${calI}Add to calendar</a></div>
     </div>
-  </div></article>`;}).join('');
+  </div></article></section>`;}).join('');
 
 /* flower torans drawn at real width */
 const drawToran=s=>{
@@ -326,7 +335,7 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 
 /* fade in on scroll */
 if('IntersectionObserver' in window && !reduce){
-  const sel='.inv .ar,.inv .host,.inv .cord,.inv h2,.inv .of,.couple,.orn,.quotes blockquote,.ev .top,.ev .date,.ev .msg,.ev .lbl,.tl li,.venue,.ev .btns,.contact h2,.contact p,.pc,footer';
+  const sel='.inv .ar,.inv .host,.inv .cord,.inv h2,.inv .of,.couple,.orn,.quotes blockquote,.evhead,.ev .top,.ev .date,.ev .msg,.ev .lbl,.tl li,.venue,.ev .btns,.contact h2,.contact p,.pc,footer';
   const els=[...document.querySelectorAll(sel)];
   document.documentElement.classList.add('fx');
   els.forEach((el,i)=>{el.classList.add('fade');const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.style.transitionDelay=Math.min(sib,4)*90+'ms';});
